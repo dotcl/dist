@@ -505,17 +505,24 @@
   (:lib "fset"
    :upstream "slburson/fset"
    :disposition :fork-only
-   :ref ("dotcl/fset" :branch "dotcl")
+   :ref ("dotcl/fset" :branch "dotcl-2.5.0")
    :pr nil
    :retire-when "an upstream pull request merges and a quicklisp dist ships the merged version"
-   :notes "A #+dotcl block in Code/port.lisp, in the shape of the other SMP
-           implementations: MAKE-LOCK and WITH-LOCK on dotcl's native locks, and
-           the memory barriers built from a lock. Without it WITH-LOCK is
-           undefined and (with-lock (+Tuple-Key-Lock+) ...) compiles as a call.
-           One commit on cead3fc, the commit the stock fset-v2.2.0 release was
-           cut from. The FSet test suite passes on dotcl; SBCL 2.6.8 still loads
-           the branch and passes. coalton gets past fset and stops next in its
-           own code (hashing is #-(or sbcl allegro ccl)).")
+   :notes "FSet 2.5.0 (v2.5.0) with one commit: a #+dotcl block in Code/port.lisp,
+           in the shape of the other SMP implementations (MAKE-LOCK and WITH-LOCK
+           on dotcl's native locks, and the memory barriers built from a lock),
+           placed before WITH-LOCK-MAYBE, which uses WITH-LOCK; and MAKE-CHAR
+           (the test suite needs it), as for ECL and Clasp. Without the lock block
+           WITH-LOCK is undefined and (with-lock (+Tuple-Key-Lock+) ...) compiles
+           as a call. The stock fset-v2.2.0 release (and the earlier dotcl branch,
+           cut from it) no longer compiles against the Quicklisp 2026-11-29
+           misc-extensions: its replay.lisp calls GMAP with an argument form
+           that GMAP now rejects (Driver with no let-specs). FSET/TEST passes on
+           dotcl and on SBCL 2.6.8, and trivia.test 490 of 490 on both. coalton
+           gets past fset and stops next in its own code (hashing is
+           #-(or sbcl allegro ccl)). FSet 2.5.0 requires misc-extensions 4.2.4,
+           so this release needs the Quicklisp 2026-11-29 dist or a newer one
+           (2026-01-01 has 4.2.3).")
 
   (:lib "moptilities"
    :upstream "hraban/moptilities"
