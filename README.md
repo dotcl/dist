@@ -112,6 +112,43 @@ Give the dist a higher preference than the stock one and its releases shadow
 the stock versions system by system. When an entry retires, the release simply
 stops appearing and the stock version becomes visible again.
 
+### Releasing
+
+One command does the whole release, and the same targets are the manual
+procedure, so a run by hand and the scheduled run (`.github/workflows/dist-release.yml`,
+which only calls a make target) do the same things in the same order:
+
+```sh
+make release-dry    # everything up to the loadability check; nothing is committed, pushed or released
+make release        # the same, then publish
+```
+
+By hand, one step at a time (each target is also what `make release` runs):
+
+1. `make release-decide` - picks the version (today's date, JST; `VERSION=...` to
+   override) and says whether there is anything to release. A tag or release
+   named `dist-<version>` that already exists ends the run, and a `-2` name is
+   never made.
+2. `make release-validate` - the manifest schema, the upstream state and the
+   source ledger (see [Checks](#checks)).
+3. `make release-read-deps` then `make release-generate` - fetches the systems
+   the `.asd` files need to be read and generates the dist. It stops when an
+   `.asd` file could not be read or a system disappeared since the previous
+   version, and writes the list of tarballs to attach.
+4. `make release-check-loadable` - the new tarballs must load on dotcl.
+5. `make release-draft`, `make release-push-docs`, `make release-publish` - a
+   draft release with the tarballs, the docs commit pushed to master, then the
+   release published on that commit. This order is the safety: a release cannot
+   be deleted, so everything that can fail runs while nothing is public.
+6. `make release-check-assets` - downloads every asset every `releases.txt`
+   names and checks its size and md5.
+
+Right now the workflow only runs `make release-dry` (on its schedule and when started by hand):
+it generates and checks the dist and publishes nothing. To make the automatic release live,
+change the `run:` line of the workflow's one step to `make release` in a commit of its own
+that says why; changing it back to `make release-dry` in a commit stops it again. There is no
+switch other than that file's own content.
+
 ### Source ledger
 
 [`source-ledger.lisp`](source-ledger.lisp) records, for every project in the
