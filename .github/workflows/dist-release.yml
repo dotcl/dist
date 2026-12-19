@@ -35,13 +35,11 @@ jobs:
         id: decide
         run: |
           set -eu
-          # Live or dry. A run by hand follows its dry_run input. A scheduled run is LIVE only while the file
-          # .auto-release-live exists on master: enabling this workflow alone never releases anything.
+          # Live or dry. A run by hand follows its dry_run input. A scheduled run is always live: this workflow
+          # is kept disabled until the first release is wanted, and enabling it is the decision to go live.
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then dry="$INPUT_DRY_RUN"
-          elif [ -f .auto-release-live ]; then dry=false
-          else dry=true; fi
+          else dry=false; fi
           echo "dry=$dry" >> "$GITHUB_OUTPUT"
-          if [ -f .no-auto-release ]; then echo "skip=kill switch (.no-auto-release)" >> "$GITHUB_OUTPUT"; exit 0; fi
           last_tag=$(git tag --list 'dist-*' --sort=-creatordate | head -1)
           last_commit=$(git rev-list -n1 "$last_tag")
           head_commit=$(git rev-parse HEAD)
