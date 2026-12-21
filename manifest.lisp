@@ -339,11 +339,23 @@
 
   (:lib "cl-fad"
    :upstream "edicl/cl-fad"
-   :disposition :upstream-merged
-   :ref :upstream-default
-   :pr "edicl/cl-fad#40"
-   :retire-when "a quicklisp dist ships a cl-fad that includes PR 40"
-   :notes "PR 40 merged 2026-08-13, unchanged. Four reader conditionals, no new code. LIST-DIRECTORY joins the CMUCL and
+   :disposition :fork-only
+   :ref ("dotcl/cl-fad" :branch "dotcl")
+   :pr nil
+   :retire-when "an upstream pull request merges and a quicklisp dist ships the merged version"
+   :notes "The fork is upstream at 714257f (which includes PR 40, merged 2026-08-13)
+           plus one commit that changes two things on dotcl. DELETE-DIRECTORY-AND-FILES
+           had no arm that deletes a directory, so on dotcl it removed the files and
+           left every directory behind, and it followed a symbolic link out of the tree
+           and removed the files there: on the released dotcl 0.1.38 a tree holding a
+           link to another directory was left standing and the other directory's file
+           was deleted. It now calls DOTCL:DELETE-DIRECTORY with :RECURSIVE T, as the
+           SBCL arm calls SB-EXT:DELETE-DIRECTORY. LIST-DIRECTORY with FOLLOW-SYMLINKS
+           NIL returned the link's target; it now passes :RESOLVE-SYMLINKS to DIRECTORY
+           as SBCL does and returns the link itself. On the same tree the fork and SBCL
+           2.6.8 give the same list and the same result.
+
+           What PR 40 added, unchanged: four reader conditionals, no new code. LIST-DIRECTORY joins the CMUCL and
            SCL group rather than the ECL and Clasp one: on dotcl a \"*.*\" wildcard
            already matches subdirectories as well as files and returns them in
            directory form, so the ECL union with \"*/\" reports every subdirectory
