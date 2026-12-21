@@ -970,4 +970,19 @@
            DOTCL:FUNCTION-LAMBDA-LIST. It is the Quicklisp snapshot (2026-01-01,
            defaultxr/mutility 8ca2d6e) plus that one commit. With the fork,
            cl-patterns loads on dotcl 0.1.38 and its suite passes 605 of 605;
-           without it cl-patterns fails to compile.")))
+           without it cl-patterns fails to compile.")
+
+  (:lib "cl-libsvm-format"
+   :upstream "masatoi/cl-libsvm-format"
+   :disposition :fork-only
+   :ref ("dotcl/cl-libsvm-format" :branch "dotcl")
+   :pr nil
+   :retire-when "an upstream pull request merges and a quicklisp dist ships the merged version"
+   :notes "PARSE-FILE and FIRST-LABEL-INTEGER-P pick a default :EXTERNAL-FORMAT for
+           clisp, allegro and sbcl and leave it NIL everywhere else. NIL is not an
+           external format on dotcl, so every PARSE-FILE call signaled
+           \"unsupported external format: NIL\". The fork gives dotcl the :UTF-8
+           default that sbcl has. The library's own suite goes from 3 of 7 tests
+           passing to 7 of 7 on dotcl 0.1.38, and SBCL 2.6.8 passes it with or
+           without the change. The fork is upstream's last commit (3300f84) plus
+           that one commit.")))
