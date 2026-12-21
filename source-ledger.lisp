@@ -42,7 +42,6 @@
   (:lib "hunchentoot" :host :github :source "dotcl/hunchentoot" :name "dotcl/hunchentoot" :repo-id 1403640746 :owner-id 270163380 :commit "df10c4fe42a5e7d09ff747b5f3546718461429d8")
   (:lib "clsql" :host :github :source "dotcl/clsql" :name "dotcl/clsql" :repo-id 1403658965 :owner-id 270163380 :commit "416c62a4fe593be23dc83281bdffd0e65f641a82")
   (:lib "rfc2388" :host :github :source "dotcl/rfc2388" :name "dotcl/rfc2388" :repo-id 1415162140 :owner-id 270163380 :commit "ecab0d6c6196f7914be50d50f46b0433b7847b77")
-  (:lib "chipz" :host :github :source "dotcl/chipz" :name "dotcl/chipz" :repo-id 1408228811 :owner-id 270163380 :commit "2aa1090d5b50d260c553b7cd049eb5f6568d5a7a")
   (:lib "trivial-octet-streams" :host :github :source "sharplispers/trivial-octet-streams" :name "sharplispers/trivial-octet-streams" :repo-id 103274507 :owner-id 1162390 :commit "422a54c65d92ed40be39a47d65c1e46e1258fffd")
   (:lib "yason" :host :github :source "phmarek/yason" :name "phmarek/yason" :repo-id 606268 :owner-id 496570 :commit "ea16bc5c5ad099322bffc77686f6e9a67e68a6c1")
   (:lib "xmls" :host :github :source "rpgoldman/xmls" :name "rpgoldman/xmls" :repo-id 240159683 :owner-id 3274 :commit "657d979fc1d928ec7bf5a9d74e82089db2bf1259")
