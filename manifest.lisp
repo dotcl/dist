@@ -954,4 +954,20 @@
            other UNWIND-PROTECT as it was. cl-coroutine-test runs 17 of 17 on
            dotcl and on SBCL. Not covered: a HANDLER-CASE whose body signals an
            error lets it out of WITH-CALL/CC on SBCL as well, so the library does
-           not support that use anywhere.")))
+           not support that use anywhere.")
+
+  (:lib "mutility"
+   :upstream "defaultxr/mutility"
+   :disposition :fork-only
+   :ref ("dotcl/mutility" :branch "dotcl")
+   :pr nil
+   :retire-when "an upstream pull request merges and a quicklisp dist ships the merged version"
+   :notes "ARGLIST has no clause for dotcl, so it falls through to
+           (error 'not-implemented ...), and NOT-IMPLEMENTED is not a defined
+           condition class. cl-patterns reads that call at read time
+           (#.(... make-pattern-for-function ...)), so loading cl-patterns on dotcl
+           died with a read error. The fork adds a dotcl clause that calls
+           DOTCL:FUNCTION-LAMBDA-LIST. It is the Quicklisp snapshot (2026-01-01,
+           defaultxr/mutility 8ca2d6e) plus that one commit. With the fork,
+           cl-patterns loads on dotcl 0.1.38 and its suite passes 605 of 605;
+           without it cl-patterns fails to compile.")))
