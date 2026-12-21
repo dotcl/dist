@@ -985,4 +985,19 @@
            default that sbcl has. The library's own suite goes from 3 of 7 tests
            passing to 7 of 7 on dotcl 0.1.38, and SBCL 2.6.8 passes it with or
            without the change. The fork is upstream's last commit (3300f84) plus
-           that one commit.")))
+           that one commit.")
+
+  (:lib "quantile-estimator.cl"
+   :upstream "deadtrickster/quantile-estimator.cl"
+   :disposition :fork-only
+   :ref ("dotcl/quantile-estimator.cl" :branch "dotcl")
+   :pr nil
+   :retire-when "an upstream pull request merges and a quicklisp dist ships the merged version"
+   :notes "The estimator's buffer is (make-array +buffer-size+) and the code compares
+           its elements as numbers. SBCL fills a new vector with 0; dotcl leaves the
+           elements NIL, so QUERY signaled \"not a real number: NIL\". The fork passes
+           :INITIAL-ELEMENT 0 on every implementation (SBCL zero-fills anyway, so
+           nothing changes there); dotcl needs it. The library's suite goes from 1 of 3 files
+           failing to all 3 passing on dotcl 0.1.38; SBCL 2.6.8 passes all 3 with or
+           without the change. The fork is upstream's last commit (c9e2955) plus that
+           one commit.")))
