@@ -21,3 +21,4 @@
 2026-11-10 https://dotcl.github.io/dist/dotcl/2026-11-10/distinfo.txt
 2026-11-21 https://dotcl.github.io/dist/dotcl/2026-11-21/distinfo.txt
 2026-11-28 https://dotcl.github.io/dist/dotcl/2026-11-28/distinfo.txt
+2026-12-22 https://dotcl.github.io/dist/dotcl/2026-12-22/distinfo.txt
