@@ -166,7 +166,7 @@ release-draft:
 # Step 2: the docs (the dist index) go to master.
 release-push-docs:
 	@set -eu; V=$$(cat $(RELEASE_DIR)/version); \
-	$(GIT) add docs; \
+	$(GIT) add docs source-ledger.lisp; \
 	$(GIT) -c user.name="$${DIST_RELEASE_NAME:-github-actions[bot]}" \
 	  -c user.email="$${DIST_RELEASE_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}" \
 	  commit -m "Dist $$V"; \
