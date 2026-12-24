@@ -244,10 +244,10 @@
 
   (:lib "cl+ssl"
    :upstream "cl-plus-ssl/cl-plus-ssl"
-   :disposition :upstream-pr-open
+   :disposition :fork-only
    :ref ("dotcl/cl-plus-ssl" :branch "dotcl")
-   :pr "cl-plus-ssl/cl-plus-ssl#199"
-   :retire-when "an upstream PR merges and reaches the stock distribution"
+   :pr nil
+   :retire-when "a quicklisp dist ships upstream commit d6da7a684 or a later one"
    :notes "One form in reload.lisp, and nothing in it is dotcl-specific. The
            Windows library-name list knew the OpenSSL 3 and 1.1 DLLs only under
            the -x64 suffix, guarded by #+x86-64, and the x86 names under #+x86,
@@ -261,7 +261,12 @@
            each attempt in ignore-errors.
 
            Measured 2026-09-18 on ARM64 Windows with the MSYS2 clangarm64
-           OpenSSL: stock cl+ssl fails to load, this branch loads.")
+           OpenSSL: stock cl+ssl fails to load, this branch loads.
+
+           Upstream fixed the same thing on 2026-12-23 in its own commit,
+           d6da7a684, based on the pull request made from this branch (199),
+           which was closed rather than merged; hence no :pr here. Once a
+           quicklisp dist carries that commit, delete this entry.")
 
 
   (:lib "mmap"
