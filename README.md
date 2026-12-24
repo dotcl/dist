@@ -112,6 +112,11 @@ Give the dist a higher preference than the stock one and its releases shadow
 the stock versions system by system. When an entry retires, the release simply
 stops appearing and the stock version becomes visible again.
 
+The fset release follows FSet 2.5.0, which requires misc-extensions 4.2.4 or
+later: use it with the Quicklisp 2026-11-29 dist or a newer one. If loading
+fset stops with "Component :MISC-EXTENSIONS does not match version 4.2.4",
+run `(ql:update-dist "quicklisp")`.
+
 ### Releasing
 
 One command does the whole release, and the same targets are the manual
