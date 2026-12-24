@@ -133,7 +133,9 @@ release-read-deps:
 
 # Generate the dist, and refuse a result a person should look at first: a .asd
 # file that could not be read (its systems would be missing), or a system that
-# disappeared since the previous version.
+# disappeared since the previous version. Only the names are compared (project,
+# system file, system): a line also lists the dependencies, and a system whose
+# dependencies changed has not disappeared.
 release-generate:
 	@set -eu; V=$$(cat $(RELEASE_DIR)/version); \
 	CL_SOURCE_REGISTRY="$$(cd $(READ_DEPS_DIR) && pwd)//" DIST_VERSION="$$V" \
@@ -144,7 +146,7 @@ release-generate:
 	  exit 1; \
 	fi; \
 	prev=$$(ls docs/dotcl | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}$$' | grep -v "^$$V$$" | sort | tail -1); \
-	gone=$$(comm -23 <(sort "docs/dotcl/$$prev/systems.txt") <(sort "docs/dotcl/$$V/systems.txt")); \
+	gone=$$(comm -23 <(cut -d' ' -f1-3 "docs/dotcl/$$prev/systems.txt" | sort) <(cut -d' ' -f1-3 "docs/dotcl/$$V/systems.txt" | sort)); \
 	if [ -n "$$gone" ]; then \
 	  { echo "systems that disappeared since $$prev (release by hand if this is intended):"; echo "$$gone"; } | tee -a $(SUMMARY); \
 	  exit 1; \
