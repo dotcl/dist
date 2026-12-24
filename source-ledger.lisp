@@ -29,7 +29,6 @@
   (:lib "slime" :host :github :source "dotcl/slime" :name "dotcl/slime" :repo-id 1450885321 :owner-id 270163380 :commit "8cddbfad1bf35847918249066e394d2dfeb788cd")
   (:lib "sly" :host :github :source "dotcl/sly" :name "dotcl/sly" :repo-id 1353143884 :owner-id 270163380 :commit "3a9416db97c6d55e77c4ef38c16ee3df77b38184")
   (:lib "trivial-package-local-nicknames" :host :github :source "dotcl/trivial-package-local-nicknames" :name "dotcl/trivial-package-local-nicknames" :repo-id 1394446194 :owner-id 270163380 :commit "101a4ad8a391e6a67e12675a5e0e4341d6663753")
-  (:lib "fset" :host :github :source "dotcl/fset" :name "dotcl/fset" :repo-id 1394446767 :owner-id 270163380 :commit "8ece8b8135f1c7cfa5b153b06a82cee92eca7917")
   (:lib "moptilities" :host :github :source "dotcl/moptilities" :name "dotcl/moptilities" :repo-id 1394447222 :owner-id 270163380 :commit "9f9a9a18c66a1cbb2078f02b090b462a352d9033")
   (:lib "series" :host :github :source "dotcl/series" :name "dotcl/series" :repo-id 1394448809 :owner-id 270163380 :commit "78111d52d560ca136c2c8a598739321dff5199c5")
   (:lib "cl-environments" :host :github :source "dotcl/cl-environments" :name "dotcl/cl-environments" :repo-id 1398950085 :owner-id 270163380 :commit "b698318bccdd2ef5df1624a6559e11cdcdbf7f7c")
