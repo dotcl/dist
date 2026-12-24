@@ -8,7 +8,7 @@
 (:source-ledger
  :format-version 1
  :entries
- ((:lib "trivial-gray-streams" :host :github :source "trivial-gray-streams/trivial-gray-streams" :name "trivial-gray-streams/trivial-gray-streams" :repo-id 16681816 :owner-id 6634879 :commit "257d73ec36958beb7d49eba5567d5409827197b7")
+ ((:lib "trivial-gray-streams" :host :github :source "trivial-gray-streams/trivial-gray-streams" :name "trivial-gray-streams/trivial-gray-streams" :repo-id 16681816 :owner-id 6634879 :commit "f72f374cefce2fbbf2fb4184b617e8eb939f8f45")
   (:lib "flexi-streams" :host :github :source "dotcl/flexi-streams" :name "dotcl/flexi-streams" :repo-id 1376837657 :owner-id 270163380 :commit "561a40d360a17a6052a7781613684ceb86f797fc")
   (:lib "micros" :host :github :source "dotcl/micros" :name "dotcl/micros" :repo-id 1287522947 :owner-id 270163380 :commit "3f81d65bd407d4a2f3601fd8afc95988a9958fa9")
   (:lib "babel" :host :github :source "snmsts/babel" :name "snmsts/babel" :repo-id 49011449 :owner-id 71670 :commit "83e14536ef85cee621e5357de04f233afdd7a57a")
@@ -29,6 +29,7 @@
   (:lib "slime" :host :github :source "dotcl/slime" :name "dotcl/slime" :repo-id 1450885321 :owner-id 270163380 :commit "8cddbfad1bf35847918249066e394d2dfeb788cd")
   (:lib "sly" :host :github :source "dotcl/sly" :name "dotcl/sly" :repo-id 1353143884 :owner-id 270163380 :commit "3a9416db97c6d55e77c4ef38c16ee3df77b38184")
   (:lib "trivial-package-local-nicknames" :host :github :source "dotcl/trivial-package-local-nicknames" :name "dotcl/trivial-package-local-nicknames" :repo-id 1394446194 :owner-id 270163380 :commit "101a4ad8a391e6a67e12675a5e0e4341d6663753")
+  (:lib "fset" :host :github :source "dotcl/fset" :name "dotcl/fset" :repo-id 1394446767 :owner-id 270163380 :commit "1ecd2df284332b28cd04c8855414753f914022bb")
   (:lib "moptilities" :host :github :source "dotcl/moptilities" :name "dotcl/moptilities" :repo-id 1394447222 :owner-id 270163380 :commit "9f9a9a18c66a1cbb2078f02b090b462a352d9033")
   (:lib "series" :host :github :source "dotcl/series" :name "dotcl/series" :repo-id 1394448809 :owner-id 270163380 :commit "78111d52d560ca136c2c8a598739321dff5199c5")
   (:lib "cl-environments" :host :github :source "dotcl/cl-environments" :name "dotcl/cl-environments" :repo-id 1398950085 :owner-id 270163380 :commit "b698318bccdd2ef5df1624a6559e11cdcdbf7f7c")
@@ -52,7 +53,7 @@
   (:lib "exit-hooks" :host :github :source "dotcl/exit-hooks" :name "dotcl/exit-hooks" :repo-id 1408326577 :owner-id 270163380 :commit "1b64c2b83502c619d7d7177aec7c8844ba9a280b")
   (:lib "clack-handler-kestrel" :host :github :source "dotcl/clack-handler-kestrel" :name "dotcl/clack-handler-kestrel" :repo-id 1414633352 :owner-id 270163380 :commit "b2e4db848b339247242f1d3b6acedb5d9154dd19")
   (:lib "shasht" :host :github :source "dotcl/shasht" :name "dotcl/shasht" :repo-id 1433806626 :owner-id 270163380 :commit "3869a3532743e69acf19c7d141ea4026cb96eb75")
-  (:lib "zacl" :host :github :source "genworks/zacl" :name "genworks/zacl" :repo-id 1421340216 :owner-id 364720 :commit "bc795a5074e92c5cfbaf13ba23d239ed3a76b1e9")
+  (:lib "zacl" :host :github :source "genworks/zacl" :name "genworks/zacl" :repo-id 1421340216 :owner-id 364720 :commit "41a7c8b1dbeeba68a4923a671767ef648d6336c2")
   (:lib "aserve" :host :github :source "genworks/zaserve" :name "genworks/zaserve" :repo-id 1421339645 :owner-id 364720 :commit "3446da8de1d83ac467d62dc4c209061f5ab49bdb")
   (:lib "more-conditions" :host :github :source "dotcl/more-conditions" :name "dotcl/more-conditions" :repo-id 1471770263 :owner-id 270163380 :commit "b14de4348a6d431073b05759cbcd3266996cff9c")
   (:lib "trivial-macroexpand-all" :host :github :source "dotcl/trivial-macroexpand-all" :name "dotcl/trivial-macroexpand-all" :repo-id 1471859133 :owner-id 270163380 :commit "d00ce13dea60ed45f99a728a1b159712793cacfb")
